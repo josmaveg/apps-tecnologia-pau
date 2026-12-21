@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simuladores Tecnología e Ingeniería II · PAU CyL | Preparación Bachillerato</title>
+  <meta name="description" content="Simuladores interactivos gratuitos para preparar la asignatura de Tecnología e Ingeniería II de 2º de Bachillerato (PAU Castilla y León). Motores, IA, Electrónica y más.">
+  <meta name="keywords" content="Tecnología e Ingeniería II, PAU CyL, simuladores bachillerato, examen tecnología, motores Otto, electrónica digital, apuntes IA">
+  <link rel="canonical" href="https://josmaveg.github.io/apps-tecnologia-pau/">
+
+  <!-- OPEN GRAPH (Para que se vea bien en WhatsApp/Twitter/Discord) -->
+  <meta property="og:title" content="Simuladores Tecnología e Ingeniería II · PAU CyL">
+  <meta property="og:description" content="Recursos interactivos para aprobar Tecnología en 2º de Bachillerato.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://images-assets.nasa.gov/image/iss040e078907/iss040e078907~orig.jpg">
+
+  <!-- SCHEMA.ORG -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Simulador Tecnología e Ingeniería II",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web",
+    "description": "Simuladores y apuntes interactivos para alumnos de 2º Bachillerato de Castilla y León.",
+    "provider": {
+      "@type": "Organization",
+      "name": "Recursos PAU CyL"
+    }
+  }
+  </script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black:   #000;
+  --dark:    #0b0b0b;
+  --panel:   #111;
+  --border:  rgba(255,255,255,0.10);
+  --white:   #fff;
+  --text:    #f0ede8;
+  --muted:   rgba(240,237,232,0.68);
+  --hint:    rgba(240,237,232,0.40);
+  --accent:  #4B6BFB;
+  --gold:    #E8C840;
+  --green:   #2ECC8A;
+  --red:     #e05252;
+  --sans:    'Inter', system-ui, sans-serif;
+  --serif:   'DM Serif Display', Georgia, serif;
+  --ease:    cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Estilo iconos Lofi */
+.lofi-icon-box { font-size: 2.5rem; padding: 2rem 1rem; text-align: center; background: rgba(255,255,255,0.02); }
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--black);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ─── HEADER ─────────────────────────────── */
+header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  height: 56px;
+  background: rgba(0,0,0,0.88);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center;
+  padding: 0 2rem;
+  gap: 1rem;
+}
+.hdr-logo {
+  display: flex; align-items: center; gap: 10px;
+  text-decoration: none; flex-shrink: 0;
+}
+.hdr-badge {
+  width: 34px; height: 34px;
+  background: var(--accent);
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; color: #fff;
+  letter-spacing: -0.02em;
+}
+.hdr-name {
+  font-size: 13px; font-weight: 600; color: var(--white);
+  letter-spacing: -0.01em; line-height: 1.2;
+}
+.hdr-sub { font-size: 10px; color: var(--hint); letter-spacing: 0.04em; text-transform: uppercase; }
+.hdr-spacer { flex: 1; }
+
+/* ─── HERO ────────────────────────────────── */
+.hero {
+  position: relative;
+  height: 72vh; min-height: 520px; max-height: 820px;
+  overflow: hidden;
+}
+.hero-img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
+}
+.hero-overlay {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(to right,  rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.20) 60%, transparent 100%),
+    linear-gradient(to top,    rgba(0,0,0,0.80) 0%, transparent 50%),
+    linear-gradient(to bottom, rgba(0,0,0,0.40) 0%, transparent 30%);
+}
+.hero-content {
+  position: relative; z-index: 2;
+  height: 100%;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 0 4rem 3.5rem;
+  max-width: 700px;
+}
+.hero-title {
+  font-family: var(--serif);
+  font-size: clamp(2.6rem, 5vw, 4.2rem);
+  line-height: 1.0;
+  letter-spacing: -0.01em;
+  color: var(--white);
+  margin-bottom: 1rem;
+}
+.hero-title em { font-style: italic; color: #a5b4fc; }
+.hero-desc {
+  font-size: 15px; color: var(--muted); line-height: 1.7;
+  max-width: 480px; margin-bottom: 1.5rem;
+}
+
+/* ─── LAYOUT ──────────────────────────────── */
+.page { max-width: 1200px; margin: 0 auto; padding: 2rem 2rem 4rem; }
+
+/* ─── GRID ────────────────────────────────── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+/* ─── MODULE CARD ─────────────────────────── */
+.mod-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  position: relative;
+  transition: background .22s var(--ease), border-color .22s var(--ease);
+}
+.mod-card:hover { background: #161616; border-color: rgba(255,255,255,0.22); }
+
+.mod-body { padding: 1.1rem 1.25rem 1.25rem; flex: 1; display: flex; flex-direction: column; gap: .6rem; }
+
+.mod-title {
+  font-family: var(--serif);
+  font-size: 1.15rem; line-height: 1.2;
+  color: var(--white); letter-spacing: -0.01em;
+}
+
+.mod-foot {
+  padding: 0 1.25rem 1.1rem;
+  display: flex; align-items: center; justify-content: space-between;
+  border-top: 1px solid var(--border); padding-top: .8rem;
+  margin-top: auto;
+}
+.mod-link {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 12px; font-weight: 600;
+  text-decoration: none; border: 1px solid;
+  padding: 5px 13px; border-radius: 3px;
+  transition: all .2s;
+  cursor: pointer; background: transparent; font-family: var(--sans);
+}
+.link-blue   { color: #93c5fd; border-color: rgba(147,197,253,.30); }
+.link-blue:hover   { background: rgba(147,197,253,.10); border-color: rgba(147,197,253,.55); color: #fff; }
+.link-orange { color: #fdba74; border-color: rgba(253,186,116,.28); }
+.link-orange:hover { background: rgba(253,186,116,.10); border-color: rgba(253,186,116,.55); color: #fff; }
+.link-indigo { color: #a5b4fc; border-color: rgba(165,180,252,.28); }
+.link-indigo:hover { background: rgba(165,180,252,.10); border-color: rgba(165,180,252,.55); color: #fff; }
+.arrow { font-size: 13px; transition: transform .18s; }
+.mod-link:hover .arrow { transform: translateX(3px); }
+
+/* ─── MODAL ───────────────────────────────── */
+#ia-modal {
+  display: none; position: fixed; inset: 0; z-index: 300;
+  align-items: center; justify-content: center;
+  background: rgba(0,0,0,0.80);
+  backdrop-filter: blur(14px);
+  padding: 1.5rem;
+}
+#ia-modal.open { display: flex; }
+.modal-panel {
+  background: #0f0f0f;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 6px;
+  width: 100%; max-width: 680px;
+  max-height: 86vh; overflow-y: auto;
+  animation: slideUp .3s var(--ease);
+}
+.modal-hdr {
+  position: sticky; top: 0; background: #0f0f0f;
+  border-bottom: 1px solid var(--border);
+  padding: 1.1rem 1.5rem;
+  display: flex; align-items: center; justify-content: space-between;
+  border-radius: 6px 6px 0 0;
+}
+.modal-hdr-title { font-family: var(--serif); font-size: 1.05rem; color: var(--white); }
+.modal-close {
+  background: rgba(255,255,255,0.07); border: 1px solid var(--border);
+  color: var(--muted); width: 30px; height: 30px;
+  border-radius: 4px; cursor: pointer; font-size: 14px;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .2s;
+}
+.modal-close:hover { background: rgba(255,255,255,0.12); color: var(--white); }
+.modal-body { padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+
+@keyframes slideUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 2px; }
+
+@media (max-width: 640px) {
+  header { padding: 0 1rem; }
+  .hero-content { padding: 0 1.5rem 2.5rem; }
+  .page { padding: 1.5rem 1rem 3rem; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="#" class="hdr-logo">
+    <div class="hdr-badge">T2</div>
+    <div>
+      <div class="hdr-name">Tecnología e Ingeniería II</div>
+      <div class="hdr-sub">2º Bach · PAU CyL</div>
+    </div>
+  </a>
+  <div class="hdr-spacer"></div>
+</header>
+
+<section class="hero">
+  <img class="hero-img" src="https://images-assets.nasa.gov/image/iss040e078907/iss040e078907~orig.jpg" alt="Astronauta">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1 class="hero-title">Simulador<br><em>de Tecnología</em><br>e Ingeniería II</h1>
+    <p class="hero-desc">Simuladores interactivos para preparar la PAU.</p>
+  </div>
+</section>
+
+<div class="page">
+  <div class="grid">
+    <div class="mod-card">
+        <div class="lofi-icon-box">⚙️</div>
+        <div class="mod-body"><div class="mod-title">Motores Otto vs Diesel</div></div>
+        <div class="mod-foot"><a href="motores-otto-diesel.html" class="mod-link link-orange">Abrir simulador <span class="arrow">→</span></a></div>
+    </div>
+    <div class="mod-card">
+        <div class="lofi-icon-box">🧠</div>
+        <div class="mod-body"><div class="mod-title">Inteligencia Artificial</div></div>
+        <div class="mod-foot"><button onclick="abrirIA()" class="mod-link link-indigo">Ver apuntes <span class="arrow">→</span></button></div>
+    </div>
+    <div class="mod-card">
+        <div class="lofi-icon-box">⚡</div>
+        <div class="mod-body"><div class="mod-title">Electrónica Digital</div></div>
+        <div class="mod-foot"><a href="digital-lab.html" class="mod-link link-blue">Abrir simulador <span class="arrow">→</span></a></div>
+    </div>
+    <div class="mod-card">
+        <div class="lofi-icon-box">🛠️</div>
+        <div class="mod-body"><div class="mod-title">Ensayo de Tracción</div></div>
+        <div class="mod-foot"><a href="ensayo-traccion.html" class="mod-link link-indigo">Abrir simulador <span class="arrow">→</span></a></div>
+    </div>
+    <div class="mod-card">
+        <div class="lofi-icon-box">〰️</div>
+        <div class="mod-body"><div class="mod-title">Circuitos RLC</div></div>
+        <div class="mod-foot"><a href="corriente-alterna.html" class="mod-link link-indigo">Abrir simulador <span class="arrow">→</span></a></div>
+    </div>
+    <div class="mod-card">
+        <div class="lofi-icon-box">🏗️</div>
+        <div class="mod-body"><div class="mod-title">Diagramas de Vigas</div></div>
+        <div class="mod-foot"><a href="analisis-vigas.html" class="mod-link link-indigo">Abrir simulador <span class="arrow">→</span></a></div>
+    </div>
+    <div class="mod-card">
+        <div class="lofi-icon-box">🤖</div>
+        <div class="mod-body"><div class="mod-title">Automática</div></div>
+        <div class="mod-foot"><a href="automatica-pau.html" class="mod-link link-indigo">Abrir simulador <span class="arrow">→</span></a></div>
+    </div>
+  </div>
+</div>
+
+<div id="ia-modal"><div class="modal-panel"><div class="modal-hdr"><span>IA</span><button class="modal-close" onclick="cerrarIA()">✕</button></div><div class="modal-body">Contenido...</div></div></div>
+
+<script>
+  function abrirIA() { document.getElementById("ia-modal").classList.add("open"); }
+  function cerrarIA() { document.getElementById("ia-modal").classList.remove("open"); }
+</script>
+</body>
+</html>

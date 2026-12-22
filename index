@@ -30,7 +30,7 @@
     }
   }
   </script>
-
+  
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
 <style>
@@ -97,6 +97,37 @@ header {
 }
 .hdr-sub { font-size: 10px; color: var(--hint); letter-spacing: 0.04em; text-transform: uppercase; }
 .hdr-spacer { flex: 1; }
+.hdr-code {
+  display: flex; align-items: center;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--border);
+  border-radius: 6px; overflow: hidden;
+  transition: border-color .2s;
+}
+.hdr-code:focus-within { border-color: var(--accent); }
+.hdr-code input {
+  background: transparent; border: none; outline: none;
+  color: var(--white); font-family: var(--sans);
+  font-size: 12px; padding: 6px 12px; width: 110px;
+}
+.hdr-code input::placeholder { color: var(--hint); }
+.hdr-code button {
+  background: var(--accent); border: none; color: #fff;
+  font-size: 11px; font-weight: 600; padding: 6px 14px;
+  cursor: pointer; letter-spacing: 0.03em;
+  transition: background .2s;
+}
+.hdr-code button:hover { background: #3a58e8; }
+.btn-kofi {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--gold); color: #000;
+  padding: 6px 14px; border-radius: 6px;
+  font-size: 11px; font-weight: 700;
+  text-decoration: none; white-space: nowrap;
+  letter-spacing: 0.02em;
+  transition: opacity .2s;
+}
+.btn-kofi:hover { opacity: .85; }
 
 /* ─── HERO ────────────────────────────────── */
 .hero {
@@ -124,6 +155,11 @@ header {
   padding: 0 4rem 3.5rem;
   max-width: 700px;
 }
+.hero-eyebrow {
+  font-size: 10px; font-weight: 600; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--gold);
+  margin-bottom: .75rem;
+}
 .hero-title {
   font-family: var(--serif);
   font-size: clamp(2.6rem, 5vw, 4.2rem);
@@ -139,26 +175,42 @@ header {
 }
 
 /* ─── LAYOUT ──────────────────────────────── */
-.page { max-width: 1200px; margin: 0 auto; padding: 2rem 2rem 4rem; }
+.page { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
 
-/* ─── GRID ────────────────────────────────── */
-.grid {
+/* ─── FREE GRID ───────────────────────────── */
+.grid-free {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+/* ─── PRO GRID ────────────────────────────── */
+.grid-pro {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 1rem;
 }
 
 /* ─── MODULE CARD ─────────────────────────── */
 .mod-card {
   background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  overflow: hidden;
   display: flex; flex-direction: column;
+  cursor: default;
   position: relative;
-  transition: background .22s var(--ease), border-color .22s var(--ease);
+  transition: background .22s var(--ease);
 }
-.mod-card:hover { background: #161616; border-color: rgba(255,255,255,0.22); }
+.mod-card:hover { background: #161616; }
+.mod-card.locked { cursor: pointer; }
+.mod-card.locked:hover { background: #131313; }
 
 .mod-body { padding: 1.1rem 1.25rem 1.25rem; flex: 1; display: flex; flex-direction: column; gap: .6rem; }
 
@@ -188,6 +240,7 @@ header {
 .link-orange:hover { background: rgba(253,186,116,.10); border-color: rgba(253,186,116,.55); color: #fff; }
 .link-indigo { color: #a5b4fc; border-color: rgba(165,180,252,.28); }
 .link-indigo:hover { background: rgba(165,180,252,.10); border-color: rgba(165,180,252,.55); color: #fff; }
+.link-locked { color: var(--hint); border-color: rgba(255,255,255,.10); cursor: not-allowed; opacity: .5; }
 .arrow { font-size: 13px; transition: transform .18s; }
 .mod-link:hover .arrow { transform: translateX(3px); }
 
@@ -230,12 +283,6 @@ header {
 ::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 2px; }
-
-@media (max-width: 640px) {
-  header { padding: 0 1rem; }
-  .hero-content { padding: 0 1.5rem 2.5rem; }
-  .page { padding: 1.5rem 1rem 3rem; }
-}
 </style>
 </head>
 <body>
@@ -249,6 +296,11 @@ header {
     </div>
   </a>
   <div class="hdr-spacer"></div>
+  <a href="https://ko-fi.com/s/2bfd4d2bdd" target="_blank" class="btn-kofi">☕ Ko-fi PRO</a>
+  <div class="hdr-code">
+    <input type="password" id="code" placeholder="Código PRO…" autocomplete="off">
+    <button onclick="checkCode()">OK</button>
+  </div>
 </header>
 
 <section class="hero">
@@ -261,41 +313,44 @@ header {
 </section>
 
 <div class="page">
-  <div class="grid">
+  <div class="grid-free">
     <div class="mod-card">
         <div class="lofi-icon-box">⚙️</div>
         <div class="mod-body"><div class="mod-title">Motores Otto vs Diesel</div></div>
-        <div class="mod-foot"><a href="motores-otto-diesel.html" class="mod-link link-orange">Abrir simulador <span class="arrow">→</span></a></div>
+        <div class="mod-foot"><a href="motores-otto-diesel.html" class="mod-link link-orange">Abrir simulador →</a></div>
     </div>
     <div class="mod-card">
         <div class="lofi-icon-box">🧠</div>
         <div class="mod-body"><div class="mod-title">Inteligencia Artificial</div></div>
-        <div class="mod-foot"><button onclick="abrirIA()" class="mod-link link-indigo">Ver apuntes <span class="arrow">→</span></button></div>
+        <div class="mod-foot"><button onclick="abrirIA()" class="mod-link link-indigo">Ver apuntes →</button></div>
     </div>
     <div class="mod-card">
         <div class="lofi-icon-box">⚡</div>
         <div class="mod-body"><div class="mod-title">Electrónica Digital</div></div>
-        <div class="mod-foot"><a href="digital-lab.html" class="mod-link link-blue">Abrir simulador <span class="arrow">→</span></a></div>
+        <div class="mod-foot"><a href="digital-lab.html" class="mod-link link-blue">Abrir simulador →</a></div>
     </div>
-    <div class="mod-card">
+  </div>
+
+  <div class="grid-pro" id="pro-grid">
+    <div class="mod-card locked" onclick="handleProClick()">
         <div class="lofi-icon-box">🛠️</div>
         <div class="mod-body"><div class="mod-title">Ensayo de Tracción</div></div>
-        <div class="mod-foot"><a href="ensayo-traccion.html" class="mod-link link-indigo">Abrir simulador <span class="arrow">→</span></a></div>
+        <div class="mod-foot"><span class="mod-link link-locked">🔒 Bloqueado</span></div>
     </div>
-    <div class="mod-card">
+    <div class="mod-card locked" onclick="handleProClick()">
         <div class="lofi-icon-box">〰️</div>
         <div class="mod-body"><div class="mod-title">Circuitos RLC</div></div>
-        <div class="mod-foot"><a href="corriente-alterna.html" class="mod-link link-indigo">Abrir simulador <span class="arrow">→</span></a></div>
+        <div class="mod-foot"><span class="mod-link link-locked">🔒 Bloqueado</span></div>
     </div>
-    <div class="mod-card">
+    <div class="mod-card locked" onclick="handleProClick()">
         <div class="lofi-icon-box">🏗️</div>
         <div class="mod-body"><div class="mod-title">Diagramas de Vigas</div></div>
-        <div class="mod-foot"><a href="analisis-vigas.html" class="mod-link link-indigo">Abrir simulador <span class="arrow">→</span></a></div>
+        <div class="mod-foot"><span class="mod-link link-locked">🔒 Bloqueado</span></div>
     </div>
-    <div class="mod-card">
+    <div class="mod-card locked" onclick="handleProClick()">
         <div class="lofi-icon-box">🤖</div>
         <div class="mod-body"><div class="mod-title">Automática</div></div>
-        <div class="mod-foot"><a href="automatica-pau.html" class="mod-link link-indigo">Abrir simulador <span class="arrow">→</span></a></div>
+        <div class="mod-foot"><span class="mod-link link-locked">🔒 Bloqueado</span></div>
     </div>
   </div>
 </div>
@@ -303,8 +358,54 @@ header {
 <div id="ia-modal"><div class="modal-panel"><div class="modal-hdr"><span>IA</span><button class="modal-close" onclick="cerrarIA()">✕</button></div><div class="modal-body">Contenido...</div></div></div>
 
 <script>
+  
+document.addEventListener('contextmenu', event => event.preventDefault());
+document.onkeydown = function(e) {
+  if(e.keyCode == 123) return false; // Desactiva F12
+  if(e.ctrlKey && e.shiftKey && e.keyCode == 'I'.charCodeAt(0)) return false; // Desactiva Ctrl+Shift+I
+}
+const PRO_CODE = "2213";
+  const URL_MAP = {
+      "Ensayo de Tracción": "ensayo-traccion.html",
+      "Circuitos RLC": "corriente-alterna.html",
+      "Diagramas de Vigas": "analisis-vigas.html",
+      "Automática": "automatica-pau.html"
+  };
+
+  function handleProClick() {
+    if (confirm("Este módulo es PRO.\n\n¿Quieres desbloquearlo?")) window.open("https://ko-fi.com/s/2bfd4d2bdd", "_blank");
+  }
+
+  function activatePro() {
+    document.querySelectorAll('.mod-card.locked').forEach(card => {
+      card.classList.remove('locked');
+      card.onclick = null;
+      const title = card.querySelector('.mod-title').textContent.trim();
+      const foot = card.querySelector('.mod-foot');
+      if (foot) foot.innerHTML = `<a href="${URL_MAP[title]}" class="mod-link link-indigo">Abrir simulador →</a>`;
+    });
+    // Cambio 1: Limpiamos el input después de activar
+    document.getElementById("code").value = "";
+    document.getElementById("code").placeholder = "¡Acceso PRO!";
+  }
+
+  function checkCode() {
+    const input = document.getElementById("code");
+    if (input.value.trim() === PRO_CODE) {
+      sessionStorage.setItem("pau_pro", "true");
+      activatePro();
+      // Cambio 2: Añadimos la alerta de confirmación
+      alert("¡Código validado! Acceso total desbloqueado.");
+    } else {
+      alert("Código incorrecto.");
+      input.value = "";
+    }
+  }
+
   function abrirIA() { document.getElementById("ia-modal").classList.add("open"); }
   function cerrarIA() { document.getElementById("ia-modal").classList.remove("open"); }
+
+  window.onload = () => { if (sessionStorage.getItem("pau_pro") === "true") activatePro(); };
 </script>
 </body>
 </html>
